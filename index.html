@@ -1,12 +1,55 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Missing You</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<!doctype html>
+<html lang="en" data-theme="rose">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffdbe4">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Love-dex">
+  <title>Love-dex</title>
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="device">
+    <header class="top">
+      <span class="lamp" id="lamp"></span>
+      <span class="brand" id="brand">LOVE-DEX</span>
+    </header>
+
+    <section class="bezel">
+      <div class="screen" id="screen"></div>
+    </section>
+
+    <footer class="controls">
+      <div class="dpad" id="dpad">
+        <button type="button" tabindex="-1" class="up" data-key="up" aria-label="Up"></button>
+        <button type="button" tabindex="-1" class="left" data-key="left" aria-label="Left"></button>
+        <button type="button" tabindex="-1" class="right" data-key="right" aria-label="Right"></button>
+        <button type="button" tabindex="-1" class="down" data-key="down" aria-label="Down"></button>
+      </div>
+      <div class="pills">
+        <button type="button" tabindex="-1" data-key="select"><i></i>SELECT</button>
+        <button type="button" tabindex="-1" data-key="start"><i></i>START</button>
+      </div>
+      <div class="ab">
+        <button type="button" tabindex="-1" class="b" data-key="b" aria-label="B, back"><span aria-hidden="true">B</span></button>
+        <button type="button" tabindex="-1" class="a" data-key="a" aria-label="A, OK"><span aria-hidden="true">A</span></button>
+      </div>
+    </footer>
+  </main>
+
+  <noscript>This little device needs JavaScript switched on.</noscript>
+  <!-- If content.js has a typo, this is how the screen finds out which line. -->
+  <script>window.addEventListener("error", function (e) { (window.LOAD_ERRORS = window.LOAD_ERRORS || []).push(e); });</script>
+  <script src="sprites.js"></script>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
 </html>

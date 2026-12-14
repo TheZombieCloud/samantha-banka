@@ -1,0 +1,760 @@
+/* ============================================================
+   LOVE-DEX ADMIN  ·  how the page looks
+
+   The colours are the rose look from ../style.css, so the two
+   feel like one thing. admin.js hands over three pictures drawn
+   by ../sprites.js: --frame and --frame-cut for the boxes, and
+   --tile for the wallpaper.
+   ============================================================ */
+
+:root {
+  --t0: #fff4e6;
+  --t1: #fbd5d6;
+  --t2: #a85478;
+  --t3: #3b2140;
+  --accent: #e8566f;
+  --sprite-line: #2b1d2a;
+
+  --line: #3b2140;
+  --shell: #f7a3b9;
+  --shell-hi: #ffd0dc;
+  --shell-lo: #d87894;
+  --bezel: #4a3350;
+  --bezel-lo: #2b1a30;
+  --pad: #4a3350;
+  --pad-hi: #6d4f75;
+  --pad-lo: #2b1a30;
+  --btn: #e8566f;
+  --btn-hi: #ff8fa3;
+  --btn-lo: #b3385a;
+
+  --page: #ffdbe4;
+  --page-ink: #ffc6d5;
+
+  /* only this page uses these */
+  --soft: #8a4064;   /* hints: quieter than the words, still easy to read */
+  --paper: #fffdf8;  /* where you type */
+
+  /* corners cut in 2px steps, so solid shapes look like pixel art too */
+  --step: polygon(
+    0 2px, 2px 2px, 2px 0,
+    calc(100% - 2px) 0, calc(100% - 2px) 2px, 100% 2px,
+    100% calc(100% - 2px), calc(100% - 2px) calc(100% - 2px), calc(100% - 2px) 100%,
+    2px 100%, 2px calc(100% - 2px), 0 calc(100% - 2px)
+  );
+  /* Keep this font at 8, 16 or 24px. Its pixels only line up with the screen's at those sizes. */
+  --caps: "Press Start 2P", ui-monospace, Menlo, Consolas, monospace;
+}
+
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("../fonts/press-start-2p.woff2") format("woff2");
+  font-display: block;
+}
+@font-face {
+  font-family: "VT323";
+  src: url("../fonts/vt323.woff2") format("woff2");
+  font-display: block;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--page);
+  background-image: var(--tile, none);
+  background-size: 64px 64px;
+  color: var(--t3);
+  font: 22px/24px "VT323", ui-monospace, Menlo, Consolas, monospace;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, p, ul, ol {
+  margin: 0;
+  font: inherit;
+}
+h1, h2 {
+  font: 16px/24px var(--caps);
+  text-transform: uppercase;
+}
+
+a {
+  color: var(--btn-lo);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+canvas {
+  display: block;
+  flex: none;
+  image-rendering: pixelated;
+}
+canvas.up { transform: scaleY(-1); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+#app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- buttons ---------- */
+
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-appearance: none;
+  appearance: none;
+}
+button:disabled { cursor: default; }
+
+/* The solid ones. Four strips of colour make the stepped corners and the darker lip
+   along the bottom, which leaves the outline free to show when a button has the focus. */
+.main, .plain, .danger, .icon {
+  --fill: var(--t1);
+  --lip: #eeb0bc;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 14px 10px;
+  color: var(--t3);
+  white-space: nowrap;
+  background:
+    linear-gradient(var(--lip), var(--lip)) 2px 100% / calc(100% - 4px) 2px no-repeat,
+    linear-gradient(var(--lip), var(--lip)) 0 calc(100% - 2px) / 100% 2px no-repeat,
+    linear-gradient(var(--fill), var(--fill)) 2px 0 / calc(100% - 4px) 100% no-repeat,
+    linear-gradient(var(--fill), var(--fill)) 0 2px / 100% calc(100% - 4px) no-repeat;
+}
+.main {
+  --fill: var(--t3);
+  --lip: #1e0e22;
+  color: var(--t0);
+}
+.danger {
+  --fill: var(--btn-lo);
+  --lip: #84203f;
+  color: #fff;
+}
+.icon {
+  width: 40px;
+  padding: 0 0 4px;
+}
+.main:active, .plain:active, .danger:active, .icon:active { transform: translateY(2px); }
+.main:disabled, .plain:disabled, .danger:disabled, .icon:disabled {
+  opacity: .4;
+  transform: none;
+}
+
+/* one that reads as a link */
+.link {
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.link:hover { color: var(--btn-lo); }
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- things to type in ---------- */
+
+input[type="text"], input[type="password"], textarea, select {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  margin: 0;
+  padding: 6px 8px;
+  border: 2px solid var(--t3);
+  border-radius: 0;
+  background-color: var(--paper);
+  color: var(--t3);
+  font: inherit;
+}
+input[type="text"], input[type="password"], textarea {
+  -webkit-appearance: none;
+  appearance: none;
+}
+textarea {
+  min-height: 64px;
+  resize: none;       /* it grows by itself as you type */
+  overflow: hidden;
+}
+::placeholder {
+  color: var(--t2);
+  opacity: .7;
+}
+input[type="color"] {
+  flex: none;
+  width: 64px;
+  height: 40px;
+  margin: 0;
+  padding: 2px;
+  border: 2px solid var(--t3);
+  border-radius: 0;
+  background: var(--paper);
+  cursor: pointer;
+}
+input[type="checkbox"] {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0;
+  border: 2px solid var(--t3);
+  border-radius: 0;
+  background: var(--paper);
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+input[type="checkbox"]:checked {
+  background: var(--t3);
+  box-shadow: inset 0 0 0 3px var(--paper);
+}
+input:disabled { opacity: .4; }
+
+.field { display: block; }
+.label, .count, .no {
+  font: 8px/12px var(--caps);
+  text-transform: uppercase;
+  color: var(--t2);
+}
+.label {
+  display: block;
+  margin-bottom: 6px;
+}
+.hint {
+  display: block;
+  color: var(--soft);
+}
+.field > .hint { margin-top: 6px; }
+.warn { color: var(--btn-lo); }
+.warn:empty { display: none; }
+.tick {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+/* ---------- boxes ---------- */
+
+/* a framed box, the same one the device's screen uses */
+.box {
+  padding: 12px;
+  border: 8px solid var(--t3);
+  border-image: var(--frame) var(--frame-cut) / 8px;
+  background: var(--t0);
+  background-clip: padding-box;
+}
+.box > * + * { margin-top: 16px; }
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding-bottom: 10px;
+  background: linear-gradient(90deg, var(--t2) 50%, transparent 0) left bottom / 4px 2px repeat-x;
+}
+.head button { margin-left: auto; }
+
+.chip, .tag {
+  flex: none;
+  display: inline-block;
+  padding: 4px 5px 3px 6px;
+  font: 8px/1 var(--caps);
+  text-transform: uppercase;
+  white-space: nowrap;
+  clip-path: var(--step);
+}
+.chip {
+  background: var(--c, var(--t2));
+  color: var(--ink, var(--t0));
+}
+.tag {
+  background: var(--t1);
+  color: var(--soft);
+}
+
+/* ---------- the frame of the page ---------- */
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  padding-top: calc(8px + env(safe-area-inset-top));
+  background: var(--t3);
+  color: var(--t0);
+}
+.top h1 { white-space: nowrap; }
+.where {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--t1);
+}
+.where a { color: inherit; }
+
+.work {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 640px) 406px;
+  justify-content: center;
+  align-items: start;
+  gap: 24px;
+  padding: 16px;
+}
+.pane { min-width: 0; }
+.page > * + * { margin-top: 16px; }
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+  border-bottom: 4px solid var(--t3);
+}
+.tabs button {
+  padding: 12px 12px 8px;
+  background: var(--t1);
+  font: 8px/12px var(--caps);
+  text-transform: uppercase;
+  clip-path: polygon(0 2px, 2px 2px, 2px 0, calc(100% - 2px) 0, calc(100% - 2px) 2px, 100% 2px, 100% 100%, 0 100%);
+}
+.tabs button:hover { background: var(--shell); }
+.tabs button[aria-current] {
+  background: var(--t3);
+  color: var(--t0);
+}
+.tabs button:focus-visible { outline-offset: -4px; } /* inside, where the cut corners can't hide it */
+
+.bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  padding-bottom: calc(8px + env(safe-area-inset-bottom));
+  border-top: 4px solid var(--t3);
+  background: var(--t0);
+}
+.status {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- the preview ---------- */
+
+.show {
+  position: sticky;
+  top: 72px;
+}
+.show header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 34px;
+  margin-bottom: 16px;
+  border-bottom: 4px solid var(--t3);
+}
+.show h2 { font: 8px/12px var(--caps); }
+.stage {
+  position: relative;
+  height: min(760px, calc(100vh - 220px));
+  min-height: 420px;
+  border: 8px solid var(--t3);
+  border-image: var(--frame) var(--frame-cut) / 8px;
+  background: var(--page);
+  background-clip: padding-box;
+}
+.stage iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  visibility: hidden; /* until it has loaded, the one before it stays on show */
+}
+.stage iframe.in { visibility: visible; }
+
+.bar .peek, .show .shut { display: none; }
+
+/* ---------- lists ---------- */
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 2px solid var(--t1);
+}
+.open {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 6px 4px;
+}
+.open:hover { background: var(--t1); }
+.open:focus-visible { outline-offset: -2px; }
+.name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chips {
+  flex: none;
+  display: flex;
+  gap: 4px;
+}
+.count { flex: none; }
+
+.check summary { cursor: pointer; }
+.check ul {
+  margin-top: 8px;
+  padding: 0;
+  list-style: none;
+}
+.check li {
+  position: relative;
+  padding-left: 18px;
+}
+.check li + li { margin-top: 4px; }
+.check li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 8px;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+}
+
+/* ---------- one entry, one mood ---------- */
+
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.crumbs .no, .crumbs .sample { margin-left: auto; }
+
+.toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 8px 4px 6px;
+  border: 2px solid var(--t1);
+  background: var(--paper);
+}
+.toggle::before {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--t3);
+  background: var(--paper);
+}
+.toggle[aria-pressed="true"] { border-color: var(--t3); }
+.toggle[aria-pressed="true"]::before {
+  background: var(--t3);
+  box-shadow: inset 0 0 0 2px var(--paper);
+}
+.toggle:disabled { opacity: .4; }
+
+/* the drawings to choose from */
+.pick {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 6px;
+}
+.pick button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 64px;
+  border: 2px solid var(--t1);
+  background: var(--paper);
+}
+.pick button:hover { border-color: var(--t2); }
+.pick button[aria-pressed="true"] {
+  border: 4px solid var(--t3);
+  background: var(--t1);
+}
+.pick span {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 3px 3px 2px 4px;
+  background: var(--t3);
+  color: var(--t0);
+  font: 8px/8px var(--caps);
+  text-transform: uppercase;
+}
+
+.voice > * + * { margin-top: 8px; }
+audio {
+  display: block;
+  width: 100%;
+  height: 40px;
+}
+
+.box.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.box.foot > * { margin-top: 0; }
+.foot .danger { margin-left: auto; }
+
+/* the three looks, each as a tiny device */
+.looks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.looks button {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 88px;
+  padding: 10px 12px 8px;
+  border: 2px solid var(--t1);
+  background: var(--paper);
+  font: 8px/12px var(--caps);
+  text-transform: uppercase;
+}
+.looks button:hover { border-color: var(--t2); }
+.looks button[aria-pressed="true"] {
+  padding: 8px 10px 6px;
+  border: 4px solid var(--t3);
+  background: var(--t1);
+}
+.looks i {
+  display: block;
+  width: 40px;
+  height: 56px;
+  padding: 4px 4px 0;
+  background: var(--case);
+  clip-path: var(--step);
+}
+.looks i::before {
+  content: "";
+  display: block;
+  height: 28px;
+  border: 4px solid var(--rim);
+  background: var(--glass);
+}
+.looks i::after {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 6px;
+  margin: 6px 2px 0 auto;
+  background: var(--dot);
+  box-shadow: -10px 4px 0 var(--dot);
+}
+.look-rose { --case: #f7a3b9; --rim: #4a3350; --glass: #fff4e6; --dot: #e8566f; }
+.look-mint { --case: #a4dbc4; --rim: #35463f; --glass: #cbd6a6; --dot: #f07f8c; }
+.look-night { --case: #5546a3; --rim: #15122a; --glass: #1d1a33; --dot: #ff8fb0; }
+
+/* ---------- the way in ---------- */
+
+.door {
+  width: 100%;
+  max-width: 592px;
+  margin: 0 auto;
+  padding: 32px 16px 48px;
+}
+.door > * + * { margin-top: 16px; }
+.hello { text-align: center; }
+.hello canvas { margin: 0 auto 16px; }
+.hello p { margin-top: 8px; }
+p.hello { padding: 64px 16px; }
+
+details summary { cursor: pointer; }
+details ol {
+  margin-top: 8px;
+  padding-left: 30px;
+}
+details li + li { margin-top: 6px; }
+
+/* ---------- questions over the page ---------- */
+
+dialog.ask {
+  width: calc(100% - 32px);
+  max-width: 480px;
+  max-height: calc(100% - 32px);
+  padding: 16px;
+  overflow: auto;
+  color: var(--t3);
+}
+dialog.ask::backdrop { background: rgba(59, 33, 64, .55); }
+.ask form > * + * { margin-top: 16px; }
+.said > * + * { margin-top: 10px; }
+.said ul { padding-left: 22px; }
+.said li + li { margin-top: 4px; }
+dialog.wait {
+  max-width: 360px;
+  text-align: center;
+}
+
+.live {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.live i {
+  width: 12px;
+  height: 12px;
+  background: var(--accent);
+  animation: blink 1.2s steps(1) infinite;
+}
+.live b { font-weight: normal; }
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* ---------- smaller screens ---------- */
+
+/* No room for the preview beside the forms: it becomes a sheet over the page instead. */
+@media (max-width: 1039px) {
+  .work {
+    display: block;
+    width: 100%;
+    max-width: 672px;
+    margin: 0 auto;
+  }
+  .show {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: none;
+    flex-direction: column;
+    padding: 8px;
+    padding-top: calc(8px + env(safe-area-inset-top));
+    padding-bottom: calc(8px + env(safe-area-inset-bottom));
+    background-color: var(--page);
+    background-image: var(--tile, none);
+    background-size: 64px 64px;
+  }
+  :root.peeking .show { display: flex; }
+  :root.peeking body { overflow: hidden; }
+  .show header {
+    flex: none;
+    min-height: 44px;
+    margin-bottom: 8px;
+    border-bottom: 0;
+  }
+  .stage {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+  }
+  .bar .peek, .show .shut { display: inline-flex; }
+}
+
+@media (max-width: 599px) {
+  .top {
+    gap: 8px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .top h1 { font: 8px/12px var(--caps); }
+  .work { padding: 12px 8px; }
+  .box { padding: 10px 8px; }
+  .head h2 { font: 8px/12px var(--caps); }
+  .bar {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .status { flex-basis: 100%; }
+  .door { padding: 24px 8px 40px; }
+
+  /* In the list of entries the name gets the line to itself, and "no recording" goes under it. */
+  .row .chips { display: none; }
+  .entries .open {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    align-content: center;
+    row-gap: 2px;
+  }
+  .entries .name {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  .entries .tag {
+    grid-area: 2 / 3 / auto / span 2;
+    justify-self: start;
+  }
+}
+
+/* fingers want a bigger target than a mouse does */
+@media (pointer: coarse) {
+  .main, .plain, .danger, .icon { min-height: 44px; }
+  .icon { width: 44px; }
+  .toggle, .tabs button { min-height: 44px; }
+  input[type="text"], input[type="password"], select { min-height: 44px; }
+  input[type="color"] { height: 44px; }
+  .tick, summary, .check .link {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .check li + li { margin-top: 0; }
+  .check li::before { top: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live i { animation: none; }
+}
