@@ -9,8 +9,8 @@
 
 window.CONTENT = {
   title: "LOVE-DEX",     // the name on the device and the start screen
-  herName: "SAMANTHA",   // shown on the start screen and in messages
-  myName: "ME",          // how you sign things
+  herName: "SAM",        // shown on the start screen and in messages
+  myName: "ALEX",        // how you sign things
 
   // The screen she sees first: "rose", "mint" or "night".
   // She can switch it herself with the SELECT button.
