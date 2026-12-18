@@ -64,32 +64,8 @@ window.CONTENT = {
     { name: "One thing at a time", sprite: "wisp", types: ["Anxious"], audio: "audio/anxious.m4a",
       text: "Breathe in for 4, hold for 4, out for 6. You've got this, and you've got me." },
 
-    { name: "Goodnight", sprite: "moon", types: ["Missing you"], audio: "audio/cant-sleep.m4a",
-      text: "Close your eyes and just listen to me for a bit. Goodnight, my love." },
-
-    { name: "Proud of you", sprite: "star", types: ["Good day"], audio: "audio/good-day.m4a",
-      text: "I KNEW it. Tell me everything." },
-
-    { name: "Her kindness", sprite: "flower", types: ["Burnt out"],
-      text: "You care about people even when you're running on empty. Save a little of that for yourself." },
-
-    { name: "Our first date", sprite: "sparkle", types: [],
-      text: "TODO: write the memory here. What you remember, how you felt." },
-
-    { name: "Her stubbornness", sprite: "shield", types: [],
-      text: "Sometimes annoying. Mostly incredible. Never change." },
-
-    { name: "Her Pokémon facts", sprite: "handheld", types: ["Good day"],
-      text: "The way you light up talking about the stuff you love." },
-
-    { name: "More than enough", sprite: "heart", types: ["Sad", "Anxious"],
-      text: "I'd pick you on your worst day over anyone else on their best." },
-
-    { name: "Inside joke #1", sprite: "ember", types: ["Need a laugh"],
-      text: "TODO: put an inside joke here. She'll know." },
-
-    { name: "Just... her", sprite: "blob", types: [],
-      text: "Honestly, all of it. Every version of you." },
+    { name: "I'm glad", sprite: "sparkle", types: ["Good day"], audio: "audio/cant-sleep.wav",
+      text: "Glad it's a good day today boo. Always here when your happy or sad. Keep up the good work" },
   ],
 };
 
