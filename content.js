@@ -33,7 +33,6 @@ window.CONTENT = {
     { name: "Anxious",      sprite: "wisp",   color: "#9a7bd1" },
     { name: "Missing you",  sprite: "letter", color: "#e0607e" },
     { name: "Need a laugh", sprite: "giggle", color: "#e3b43c" },
-    { name: "Can't sleep",  sprite: "moon",   color: "#4f5d8f" },
     { name: "Good day",     sprite: "star",   color: "#5fae6e" },
   ],
 
@@ -59,13 +58,13 @@ window.CONTENT = {
     { name: "I'm right here boo", sprite: "cloud", types: ["Sad"], audio: "audio/sad.wav",
       text: "Sitting right here with my boo. Always here for you, and always here to listen to you baby." },
 
-    { name: "Miss you more", sprite: "letter", types: ["Missing you"], audio: "audio/missing-you.m4a",
-      text: "I'm probably thinking about you right this second. Every bit of distance between us is temporary." },
+    { name: "Miss you the most", sprite: "letter", types: ["Missing you"], audio: "audio/missing-you.wav",
+      text: "Always thinking about my boo. {her} is the love my life heheh <3" },
 
     { name: "One thing at a time", sprite: "wisp", types: ["Anxious"], audio: "audio/anxious.m4a",
       text: "Breathe in for 4, hold for 4, out for 6. You've got this, and you've got me." },
 
-    { name: "Goodnight", sprite: "moon", types: ["Can't sleep", "Missing you"], audio: "audio/cant-sleep.m4a",
+    { name: "Goodnight", sprite: "moon", types: ["Missing you"], audio: "audio/cant-sleep.m4a",
       text: "Close your eyes and just listen to me for a bit. Goodnight, my love." },
 
     { name: "Proud of you", sprite: "star", types: ["Good day"], audio: "audio/good-day.m4a",
