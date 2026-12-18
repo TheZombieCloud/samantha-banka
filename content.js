@@ -56,8 +56,8 @@ window.CONTENT = {
     { name: "Her laugh", sprite: "giggle", types: ["Need a laugh"], audio: "audio/laugh.wav",
       text: "Bro's giggles are the cutest. Want to hear that cute laugh the rest of my life." },
 
-    { name: "Right here", sprite: "cloud", types: ["Sad"], audio: "audio/sad.m4a",
-      text: "You don't have to be okay right now. I'm right here with you." },
+    { name: "I'm right here boo", sprite: "cloud", types: ["Sad"], audio: "audio/sad.wav",
+      text: "Sitting right here with my boo. Always here for you, and always here to listen to you baby." },
 
     { name: "Miss you more", sprite: "letter", types: ["Missing you"], audio: "audio/missing-you.m4a",
       text: "I'm probably thinking about you right this second. Every bit of distance between us is temporary." },
