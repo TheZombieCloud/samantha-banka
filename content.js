@@ -50,8 +50,8 @@ window.CONTENT = {
   // When she picks a mood, entries with a voice message come first.
   // Add new entries at the bottom any time. Ones she hasn't opened are tagged NEW.
   entries: [
-    { name: "Clock out", sprite: "mug", types: ["Burnt out"], audio: "audio/burnt-out.m4a",
-      text: "Put the work brain down. You don't have to earn rest. Your job is what you do, not who you are." },
+    { name: "My burnt out baby", sprite: "mug", types: ["Burnt out"], audio: "audio/burnt-out.wav",
+      text: "I LOVE YOU BOO. Know that no matter what I'm always here for you seriously. Take a short break on me." },
 
     { name: "Her laugh", sprite: "giggle", types: ["Need a laugh"], audio: "audio/laugh.m4a",
       text: "The real one, when something catches you off guard. Best sound I know." },
