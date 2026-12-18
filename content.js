@@ -61,8 +61,8 @@ window.CONTENT = {
     { name: "Miss you the most", sprite: "letter", types: ["Missing you"], audio: "audio/missing-you.wav",
       text: "Always thinking about my boo. {her} is the love my life heheh <3" },
 
-    { name: "One thing at a time", sprite: "wisp", types: ["Anxious"], audio: "audio/anxious.m4a",
-      text: "Breathe in for 4, hold for 4, out for 6. You've got this, and you've got me." },
+    { name: "Deep breaths", sprite: "wisp", types: ["Anxious"], audio: "audio/anxious.wav",
+      text: "Guided meditation for you" },
 
     { name: "I'm glad", sprite: "sparkle", types: ["Good day"], audio: "audio/cant-sleep.wav",
       text: "Glad it's a good day today boo. Always here when your happy or sad. Keep up the good work" },
