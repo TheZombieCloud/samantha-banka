@@ -53,8 +53,8 @@ window.CONTENT = {
     { name: "My burnt out baby", sprite: "mug", types: ["Burnt out"], audio: "audio/burnt-out.wav",
       text: "I LOVE YOU BOO. Know that no matter what I'm always here for you seriously. Take a short break on me." },
 
-    { name: "Her laugh", sprite: "giggle", types: ["Need a laugh"], audio: "audio/laugh.m4a",
-      text: "The real one, when something catches you off guard. Best sound I know." },
+    { name: "Her laugh", sprite: "giggle", types: ["Need a laugh"], audio: "audio/laugh.wav",
+      text: "Bro's giggles are the cutest. Want to hear that cute laugh the rest of my life." },
 
     { name: "Right here", sprite: "cloud", types: ["Sad"], audio: "audio/sad.m4a",
       text: "You don't have to be okay right now. I'm right here with you." },
